@@ -3,33 +3,34 @@
 {% block title %}Images{% endblock %}
 {% block content %}
 <h1>Process an image</h1>
-<form method="post" enctype="multipart/form-data" class="panel" id="upload" action="{{ url_for('upload') }}">
-  <label class="file">Image
-    <input type="file" name="image" accept="image/jpeg,image/png,image/webp" data-max="{{ max_upload }}" required>
-    <small>JPEG, PNG or WebP, up to 10 MB and 24 megapixels</small>
-  </label>
-  <div class="fields">
-    <label>Width in pixels
-      <input type="number" name="width" min="16" max="6000" placeholder="Keep original" value="{{ form.width }}">
-      <small>Height follows. Images are never enlarged.</small>
+<form method="post" enctype="multipart/form-data" class="split press" id="upload" action="{{ url_for('upload') }}">
+  <div class="stage" id="stage">
+    <span class="corner" id="info-name"></span><span class="corner right" id="info-size"></span>
+    <figure id="preview" hidden><img alt="Preview of the image you chose"><figcaption id="mark"></figcaption></figure>
+    <p id="prompt"><strong>Choose an image or drop it here</strong>JPEG, PNG or WebP, up to 10 MB and 24 megapixels</p>
+    <span class="corner low" id="info-from"></span><span class="corner low right" id="info-to"></span>
+    <input type="file" name="image" aria-label="Image to process" accept="image/jpeg,image/png,image/webp" data-max="{{ max_upload }}" required>
+  </div>
+  <div class="settings">
+    <label><span>Width in pixels<small>Height follows. Never enlarged.</small></span>
+      <input type="number" name="width" min="16" max="6000" placeholder="Original" value="{{ form.width }}">
     </label>
-    <label>Output format
+    <label><span>Output format</span>
       <select name="format">
-        <option value="">Same as original</option>
+        <option value="">Original</option>
         {% for value, label in [("JPEG", "JPEG"), ("PNG", "PNG"), ("WEBP", "WebP")] %}
         <option value="{{ value }}" {{ "selected" if form.format == value }}>{{ label }}</option>
         {% endfor %}
       </select>
     </label>
-    <label>Quality
+    <label><span>Quality, 1 to 95<small>Lower is smaller. PNG ignores this.</small></span>
       <input type="number" name="quality" min="1" max="95" value="{{ form.quality or 80 }}">
-      <small>Lower means a smaller file. PNG ignores this.</small>
     </label>
-    <label>Watermark text
+    <label><span>Watermark text</span>
       <input type="text" name="watermark" maxlength="60" placeholder="None" value="{{ form.watermark }}">
     </label>
+    <button id="submit">Process image</button>
   </div>
-  <button id="submit">Process image</button>
 </form>
 
 <h2>History</h2>
@@ -66,7 +67,7 @@
   {% if has_next %}<a href="{{ url_for('images', page=page + 1) }}">Older</a>{% endif %}
 </p>
 {% else %}
-<p class="muted">{{ "Nothing on this page." if page > 1 else "Nothing here yet. Processed images will be listed here." }}</p>
+<p class="empty">{{ "Nothing on this page." if page > 1 else "No images yet. Choose one above and its processed copy will be listed here to download." }}</p>
 {% endif %}
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 {% endblock %}

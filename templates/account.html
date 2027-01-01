@@ -2,25 +2,37 @@
 {% set registering = mode == "register" %}
 {% block title %}{{ "Create account" if registering else "Log in" }}{% endblock %}
 {% block content %}
-<section class="panel narrow">
-  <h1>{{ "Create an account" if registering else "Log in" }}</h1>
-  <p class="muted">Resize, compress, watermark and convert images in your browser.</p>
-  <form method="post" class="stack">
-    <label>Email
-      <input type="email" name="email" value="{{ email or '' }}" autocomplete="email" maxlength="254" required>
-    </label>
-    <label>Password
-      <input type="password" name="password" required
-             {% if registering %}minlength="8" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}>
-      {% if registering %}<small>At least 8 characters</small>{% endif %}
-    </label>
-    <button>{{ "Create account" if registering else "Log in" }}</button>
-  </form>
-  {% if registering %}
-  <p>Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
-  {% else %}
-  <p>New here? <a href="{{ url_for('register') }}">Create an account</a></p>
-  {% endif %}
-  <p class="muted small">Class demonstration over plain HTTP. Use a test email and a password you use nowhere else.</p>
-</section>
+<div class="split">
+  <section class="intro">
+    <h1>One image, every size you need</h1>
+    <p>Prepare posters, profile photos and screenshots without installing an editor.</p>
+    <ul class="board">
+      <li class="tile green"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M30 15h100v80H30z"/><path class="fill" d="M30 47h60v48H30z"/><path d="m96 41 20-15m-13 0h13v11"/></svg>Resize</li>
+      <li class="tile rust"><svg viewBox="0 0 160 110" aria-hidden="true"><path class="fill" d="M55 42h50v26H55z"/><path d="M80 8v24m-9-8 9 8 9-8M80 102V78m-9 8 9-8 9 8M30 42h12M30 68h12m76-26h12m-12 26h12"/></svg>Compress</li>
+      <li class="tile ochre"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M30 15h100v80H30z"/><path class="fill" d="M78 70h42v15H78z"/><path d="m30 76 28-30 26 24"/></svg>Watermark</li>
+      <li class="tile sage"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M22 30h46v50H22z"/><circle class="fill" cx="115" cy="55" r="27"/><path d="M73 55h10m-5-5 5 5-5 5"/></svg>Convert</li>
+    </ul>
+  </section>
+  <section class="account-first">
+    <h2 class="form-title">{{ "Create an account" if registering else "Log in" }}</h2>
+    <form method="post" class="stack">
+      <label>Email
+        <input type="email" name="email" value="{{ email or '' }}" autocomplete="email" maxlength="254" required>
+      </label>
+      <label>Password
+        <input type="password" name="password" required
+               {% if registering %}minlength="8" aria-describedby="rule" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}>
+        {% if registering %}<small id="rule">At least 8 characters</small>{% endif %}
+      </label>
+      <button>{{ "Create account" if registering else "Log in" }}</button>
+    </form>
+    <dl class="spec">
+      <div><dt>Accepts</dt><dd>JPEG, PNG, WebP</dd></div>
+      <div><dt>Largest file</dt><dd>10 MB</dd></div>
+      <div><dt>Largest image</dt><dd>24 megapixels</dd></div>
+      <div><dt>Download links</dt><dd>Last 15 minutes</dd></div>
+    </dl>
+    <p class="muted">This class demo does not use HTTPS. Use a test email and a password you use nowhere else.</p>
+  </section>
+</div>
 {% endblock %}
