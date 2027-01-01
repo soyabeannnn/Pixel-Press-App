@@ -1,0 +1,64 @@
+:root {
+  --ink: #17211d; --muted: #58655f; --line: #d5ddd8; --page: #f5f7f5; --panel: #fff;
+  --accent: #0b6b4b; --accent-dark: #084f38; --bad: #a32020; --bad-bg: #fbeceb; --good-bg: #e4f3ec;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page);
+  color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between;
+  padding: 14px max(20px, calc((100vw - 1080px) / 2)); background: var(--panel); border-bottom: 1px solid var(--line); }
+nav { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
+.brand { font-size: 20px; font-weight: 700; color: var(--ink); text-decoration: none; }
+main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 32px 20px 56px; }
+footer { padding: 16px 20px; text-align: center; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 16px; }
+h2 { font-size: 20px; margin: 40px 0 12px; }
+a { color: var(--accent); }
+small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); overflow-wrap: anywhere; }
+.muted, .who { color: var(--muted); }
+.small { font-size: 14px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 24px; }
+.narrow { max-width: 440px; margin: 24px auto; }
+.stack { display: grid; gap: 16px; margin: 20px 0; }
+label { display: block; font-weight: 600; }
+input, select { display: block; width: 100%; min-height: 44px; margin: 6px 0 4px; padding: 8px 12px; font: inherit;
+  color: inherit; background: #fff; border: 1px solid #84918a; border-radius: 6px; }
+input::placeholder { color: #66736c; }
+input[type=file] { padding: 10px 12px; border-style: dashed; background: var(--page); }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px 20px; margin: 20px 0; }
+button, .button { display: inline-block; min-height: 44px; padding: 9px 20px; font: inherit; font-weight: 600; color: #fff;
+  background: var(--accent); border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+button:hover, .button:hover { background: var(--accent-dark); }
+button:disabled { opacity: .65; cursor: progress; }
+button.link { min-height: 0; padding: 4px 0; background: none; color: var(--accent); font-weight: 400; text-decoration: underline; }
+button.danger { color: var(--bad); }
+:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+.notice { margin: 0 0 24px; padding: 12px 16px; border-radius: 6px; }
+.notice.error { background: var(--bad-bg); color: var(--bad); }
+.notice.success { background: var(--good-bg); color: var(--accent-dark); }
+.scroll { position: relative; overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { padding: 12px 16px; text-align: left; vertical-align: top; }
+th { font-size: 14px; color: var(--muted); white-space: nowrap; }
+tbody tr { border-top: 1px solid var(--line); }
+.name { display: block; max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.nowrap { white-space: nowrap; }
+.status { font-weight: 600; }
+.status.done { color: var(--accent); }
+.status.failed { color: var(--bad); }
+.actions { display: flex; gap: 16px; align-items: center; justify-content: flex-end; }
+.actions .button { min-height: 0; padding: 5px 14px; }
+.pages { display: flex; gap: 20px; }
+.totals { display: flex; flex-wrap: wrap; gap: 16px 56px; margin: 0; }
+dt { color: var(--muted); }
+dd { margin: 0; font-size: 28px; font-weight: 700; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+td small { min-width: 90px; }
+@media (max-width: 760px) {   /* stack each history row so Download stays on screen */
+  .history thead { display: none; }
+  .history, .history tbody, .history tr, .history td { display: block; }
+  .history tr { padding: 12px 0; }
+  .history td { padding: 3px 16px; }
+  .history .name { max-width: 100%; }
+  .history .actions { display: flex; justify-content: flex-start; padding-top: 10px; }
+}

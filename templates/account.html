@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% set registering = mode == "register" %}
+{% block title %}{{ "Create account" if registering else "Log in" }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ "Create an account" if registering else "Log in" }}</h1>
+  <p class="muted">Resize, compress, watermark and convert images in your browser.</p>
+  <form method="post" class="stack">
+    <label>Email
+      <input type="email" name="email" value="{{ email or '' }}" autocomplete="email" maxlength="254" required>
+    </label>
+    <label>Password
+      <input type="password" name="password" required
+             {% if registering %}minlength="8" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}>
+      {% if registering %}<small>At least 8 characters</small>{% endif %}
+    </label>
+    <button>{{ "Create account" if registering else "Log in" }}</button>
+  </form>
+  {% if registering %}
+  <p>Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+  {% else %}
+  <p>New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+  {% endif %}
+  <p class="muted small">Class demonstration over plain HTTP. Use a test email and a password you use nowhere else.</p>
+</section>
+{% endblock %}

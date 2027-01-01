@@ -1,0 +1,5 @@
+# Laptop only: tests, the fake AWS used by dev.py, and load testing.
+-r requirements.txt
+moto[server,s3,ssm]==5.2.7
+pytest==9.2.0
+locust==2.49.0

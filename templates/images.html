@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "_operations.html" import operations, status %}
+{% block title %}Images{% endblock %}
+{% block content %}
+<h1>Process an image</h1>
+<form method="post" enctype="multipart/form-data" class="panel" id="upload" action="{{ url_for('upload') }}">
+  <label class="file">Image
+    <input type="file" name="image" accept="image/jpeg,image/png,image/webp" data-max="{{ max_upload }}" required>
+    <small>JPEG, PNG or WebP, up to 10 MB and 24 megapixels</small>
+  </label>
+  <div class="fields">
+    <label>Width in pixels
+      <input type="number" name="width" min="16" max="6000" placeholder="Keep original" value="{{ form.width }}">
+      <small>Height follows. Images are never enlarged.</small>
+    </label>
+    <label>Output format
+      <select name="format">
+        <option value="">Same as original</option>
+        {% for value, label in [("JPEG", "JPEG"), ("PNG", "PNG"), ("WEBP", "WebP")] %}
+        <option value="{{ value }}" {{ "selected" if form.format == value }}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Quality
+      <input type="number" name="quality" min="1" max="95" value="{{ form.quality or 80 }}">
+      <small>Lower means a smaller file. PNG ignores this.</small>
+    </label>
+    <label>Watermark text
+      <input type="text" name="watermark" maxlength="60" placeholder="None" value="{{ form.watermark }}">
+    </label>
+  </div>
+  <button id="submit">Process image</button>
+</form>
+
+<h2>History</h2>
+{% if images %}
+<div class="scroll">
+<table class="history">
+  <thead><tr><th>Image</th><th>Operations</th><th>Status</th><th>Size</th><th>Uploaded (UTC)</th><th><span class="sr">Actions</span></th></tr></thead>
+  <tbody>
+  {% for image in images %}
+  {% set job = image.jobs | first %}
+  <tr>
+    <td><span class="name" title="{{ image.original_name }}">{{ image.original_name }}</span>
+        <small>{{ image.format }}, {{ image.width }} × {{ image.height }}</small></td>
+    <td>{{ operations(job.operations) if job }}</td>
+    <td>{% if job %}{{ status(job) }}
+        {% if job.error_message %}<small>{{ job.error_message }}</small>
+        {% elif job.interrupted %}<small>The server stopped before finishing. Upload it again.</small>
+        {% elif job.status == "done" %}<small>{{ job.processing_ms }} ms</small>{% endif %}{% endif %}</td>
+    <td class="nowrap">{{ image.size_bytes | filesize }}{% if job and job.output_size_bytes %} → {{ job.output_size_bytes | filesize }}{% endif %}</td>
+    <td class="nowrap">{{ image.uploaded_at.strftime("%d %b %Y, %H:%M") }}</td>
+    <td class="actions">
+      {% if job and job.status == "done" %}<a class="button" href="{{ url_for('download', image_id=image.id) }}">Download</a>{% endif %}
+      <form method="post" action="{{ url_for('delete', image_id=image.id) }}" data-confirm="Delete this image and its processed copy?">
+        <button class="link danger" aria-label="Delete {{ image.original_name }}">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="pages">
+  {% if page > 1 %}<a href="{{ url_for('images', page=page - 1) }}">Newer</a>{% endif %}
+  {% if has_next %}<a href="{{ url_for('images', page=page + 1) }}">Older</a>{% endif %}
+</p>
+{% else %}
+<p class="muted">{{ "Nothing on this page." if page > 1 else "Nothing here yet. Processed images will be listed here." }}</p>
+{% endif %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

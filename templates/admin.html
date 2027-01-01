@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_operations.html" import operations, status %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Admin</h1>
+<dl class="totals">
+  <div><dt>Users</dt><dd>{{ users | length }}</dd></div>
+  <div><dt>Jobs</dt><dd>{{ total_jobs }}</dd></div>
+  <div><dt>Storage used</dt><dd>{{ storage | filesize }}</dd></div>
+</dl>
+
+<h2>Jobs per server</h2>
+<div class="scroll"><table>
+  <thead><tr><th>Instance</th><th>Jobs</th></tr></thead>
+  <tbody>{% for instance, count in per_instance %}<tr><td><code>{{ instance }}</code></td><td>{{ count }}</td></tr>
+  {% else %}<tr><td colspan="2">No jobs yet</td></tr>{% endfor %}</tbody>
+</table></div>
+
+<h2>Users</h2>
+<div class="scroll"><table>
+  <thead><tr><th>ID</th><th>Email</th><th>Role</th><th>Images</th><th>Registered (UTC)</th></tr></thead>
+  <tbody>{% for account, count in users %}
+  <tr><td>{{ account.id }}</td><td>{{ account.email }}</td><td>{{ account.role }}</td><td>{{ count }}</td>
+      <td class="nowrap">{{ account.created_at.strftime("%d %b %Y, %H:%M") }}</td></tr>{% endfor %}</tbody>
+</table></div>
+
+<h2>Latest jobs</h2>
+<p class="muted">The 100 most recent.</p>
+<div class="scroll"><table>
+  <thead><tr><th>ID</th><th>User</th><th>Operations</th><th>Status</th><th>Time</th><th>Output</th><th>Instance</th><th>Created (UTC)</th></tr></thead>
+  <tbody>{% for job in jobs %}
+  <tr><td>{{ job.id }}</td><td>{{ job.image.user.email }}</td><td>{{ operations(job.operations) }}</td>
+      <td>{{ status(job) }}{% if job.error_message %}<small>{{ job.error_message }}</small>{% endif %}</td>
+      <td class="nowrap">{% if job.processing_ms is not none %}{{ job.processing_ms }} ms{% endif %}</td>
+      <td class="nowrap">{{ job.output_size_bytes | filesize }}</td><td><code>{{ job.instance_id }}</code></td>
+      <td class="nowrap">{{ job.created_at.strftime("%d %b %Y, %H:%M:%S") }}</td></tr>
+  {% else %}<tr><td colspan="8">No jobs yet</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

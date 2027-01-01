@@ -1,0 +1,10 @@
+{% macro operations(ops) -%}
+{{ [("Width %s px" % ops.width) if ops.width, ("Convert to %s" % ops.fmt) if ops.fmt,
+    "Quality %s" % ops.quality, ("Watermark “%s”" % ops.watermark) if ops.watermark]
+   | select | join(", ") }}
+{%- endmacro %}
+
+{% macro status(job) -%}
+{% if job.interrupted %}<span class="status failed">Interrupted</span>
+{% else %}<span class="status {{ job.status }}">{{ job.status | capitalize }}</span>{% endif %}
+{%- endmacro %}
